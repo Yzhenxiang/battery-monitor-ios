@@ -1,0 +1,18 @@
+/* 真机使用系统状态栏和主屏指示条，网页预览仍保留设备外框。 */
+.ios-host .phone-stage { display: block; padding: 0; overflow: hidden; }
+.ios-host :is(.phone-scale-box, .phone-device, .device-screen) {
+  width: 100% !important;
+  height: 100% !important;
+  left: 0 !important;
+  top: 0 !important;
+  transform: none !important;
+  border-radius: 0 !important;
+  box-shadow: none;
+}
+.ios-host :is(.phone-bezel, .device-camera, .device-menu-bar, .status-bar, .home-indicator, .keyboard-dock) {
+  display: none !important;
+}
+.ios-host .device-screen { --device-safe-area-bottom: env(safe-area-inset-bottom, 0px) !important; }
+.ios-host .battery-shell { --app-safe-top: env(safe-area-inset-top, 0px); }
+.ios-host .bottom-sheet { margin-bottom: 0; }
+.ios-host .mobile-app-viewport .tabbar { display: grid; }
